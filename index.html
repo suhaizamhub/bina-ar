@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BINA-AR · Galeri Satu Tingkat PUO (Struktur)</title>
+<title>BINA-AR · PUO One-Storey Gallery</title>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3/dist/model-viewer.min.js"></script>
 <style>
   :root { --navy:#14213D; --orange:#F28C28; --ink:#1d2433; --muted:#4A5568; --bg:#F6F4EF; }
@@ -41,13 +41,13 @@
 <body>
 <header>
   <h1>BINA-AR</h1>
-  <p>Galeri Satu Tingkat, Politeknik Ungku Omar · Model struktur (BCT10363 CAD Modelling)</p>
+  <p>One-Storey Gallery, Politeknik Ungku Omar · Structural and architectural model (BCT10363 CAD Modelling)</p>
 </header>
 <div class="wrap">
-  <model-viewer id="mv" src="galeri-puo-1-50.glb" alt="Model 3D struktur Galeri Satu Tingkat PUO"
+  <model-viewer id="mv" src="galeri-puo-1-50.glb" alt="3D model of the PUO One-Storey Gallery"
       camera-controls touch-action="pan-y" shadow-intensity="0.6" exposure="1.05"
       camera-orbit="-35deg 65deg auto" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor">
-    <button class="ar-btn" slot="ar-button">Lihat dalam AR</button>
+    <button class="ar-btn" slot="ar-button">View in AR</button>
 
     <button class="hs" slot="hotspot-footing" data-group="footing" data-info="footing" data-position="15 -1.2 2.5" data-normal="0 1 0">1</button>
     <button class="hs" slot="hotspot-stump" data-group="stump" data-info="stump" data-position="-5 -0.9 7.62" data-normal="0 0 1">2</button>
@@ -57,75 +57,104 @@
     <button class="hs" slot="hotspot-rb" data-group="roofbeam" data-info="roofbeam" data-position="12.5 4.2 7.58" data-normal="0 0 1">6</button>
     <button class="hs" slot="hotspot-roofslab" data-group="roofslab" data-info="roofslab" data-position="-5 4.5 0" data-normal="0 1 0">7</button>
     <button class="hs" slot="hotspot-parapet" data-group="parapet" data-info="parapet" data-position="0 5 7.58" data-normal="0 0 1">8</button>
+    <button class="hs" slot="hotspot-wall" data-group="wall" data-info="wall" data-position="-15.08 2 2.5" data-normal="-1 0 0">9</button>
+    <button class="hs" slot="hotspot-glazing" data-group="glazing" data-info="glazing" data-position="-7.5 1.5 7.52" data-normal="0 0 1">10</button>
+    <button class="hs" slot="hotspot-door" data-group="door" data-info="door" data-position="12.5 1.5 7.55" data-normal="0 0 1">11</button>
+    <button class="hs" slot="hotspot-ext" data-group="external" data-info="external" data-position="12.55 -0.2 10.2" data-normal="0 1 0">12</button>
   </model-viewer>
 
   <div class="panel">
     <div class="row">
-      <label class="title">Saiz AR:</label>
+      <label class="title">AR size:</label>
       <div class="seg">
-        <button id="s150" class="on">Skala 1:50 (atas meja)</button><button id="s11">Saiz sebenar</button>
+        <button id="s150" class="on">1:50 scale (tabletop)</button><button id="s11">Full size</button>
       </div>
     </div>
 
     <div class="row" style="flex-direction:column; align-items:stretch;">
-      <label class="title" for="seq">Urutan pembinaan: <span id="stageName"></span></label>
-      <input id="seq" type="range" min="1" max="8" step="1" value="8">
+      <label class="title" for="seq">Construction sequence: <span id="stageName"></span></label>
+      <input id="seq" type="range" min="1" max="13" step="1" value="13">
     </div>
 
+    <div class="row">
+      <label class="title">View:</label>
+      <div class="seg">
+        <button id="vAll" class="on">All</button><button id="vStruct">Structure</button><button id="vArch">Architecture</button>
+      </div>
+    </div>
     <div class="row" id="layers"></div>
 
     <div class="card" id="info">
-      <h2>Tekan label bernombor pada model</h2>
-      <p>Setiap label menerangkan satu jenis elemen struktur, berdasarkan pelan struktur MNH/PUO/G/S/RC/18/04/01.</p>
+      <h2>Tap a numbered label on the model</h2>
+      <p>Each label explains one type of building element, based on structural drawing MNH/PUO/G/S/RC/18/04/01 and the architectural drawings.</p>
     </div>
 
     <p class="note">
-      Konkrit Gred 25 (25 N/mm²) dan keluli f<sub>y</sub> 460 N/mm², ikut BS 8110 (nota pelan struktur).<br>
-      Andaian prototaip (tiada dalam lukisan): aras dasar asas −1500 mm dan tebal papak bumbung 150 mm.<br>
-      Lapisan dan urutan pembinaan berfungsi dalam paparan 3D dan mod AR WebXR; Scene Viewer dan iPhone Quick Look memaparkan model penuh.
+      Grade 25 concrete (25 N/mm²) and steel f<sub>y</sub> 460 N/mm², to BS 8110 (structural drawing notes).<br>
+      Prototype assumptions (not shown on the drawings): footing base level −1500 mm, roof slab thickness 150 mm, main door size, and mullion positions.<br>
+      Layers and the construction sequence work in the 3D view and in WebXR AR; Scene Viewer and iPhone Quick Look show the complete model.
     </p>
   </div>
 </div>
 
 <script>
 const GROUPS = [
-  ["footing",   "Asas pad",          "#8c6b4d"],
+  ["footing",   "Pad footing",       "#8c6b4d"],
   ["stump",     "Stump",             "#9e856b"],
-  ["groundbeam","Rasuk tanah",       "#d98c33"],
-  ["gfslab",    "Papak lantai",      "#b3b8bd"],
-  ["column",    "Tiang",             "#3373bf"],
-  ["roofbeam",  "Rasuk bumbung",     "#e66640"],
-  ["roofslab",  "Papak bumbung",     "#ccd1db"],
+  ["groundbeam","Ground beam",       "#d98c33"],
+  ["gfslab",    "Ground floor slab", "#b3b8bd"],
+  ["column",    "Column",            "#3373bf"],
+  ["roofbeam",  "Roof beam",         "#e66640"],
+  ["roofslab",  "Roof slab",         "#ccd1db"],
   ["parapet",   "Parapet",           "#ede6d1"],
+  ["wall",      "Brick wall",        "#b86147"],
+  ["glazing",   "Glazing",           "#8cc7e6"],
+  ["frame",     "Aluminium frame",   "#4d5259"],
+  ["door",      "Main entrance",     "#33808c"],
+  ["external",  "Ramp & external steps","#c7c2b8"],
 ];
+const STRUCT = ["footing","stump","groundbeam","gfslab","column","roofbeam","roofslab","parapet"];
+const ARCH = ["wall","glazing","frame","door","external"];
 const INFO = {
-  footing: { t: "1 · Asas pad (pad footing)", b: `
-    <p>Memindahkan beban tiang ke tanah. Saiz ikut jadual asas:</p>
+  footing: { t: "1 · Pad footing", b: `
+    <p>Transfers the column load to the ground. Sizes from the footing schedule:</p>
     <ul><li>F3a: 1050 × 1050, D 225, 8 T10 b/w</li><li>F4: 1200 × 1200, D 300, 9 T12 b/w</li>
     <li>F4a: 1350 × 1350, D 300, 10 T12 b/w</li><li>F5: 1500 × 1500, D 300, 11 T12 b/w</li></ul>
-    <p>Label ini pada B7: jenis F5 (beban 158 kN). Penutup konkrit 50 mm.</p>` },
-  stump: { t: "2 · Stump (tiang bawah tanah)", b: `
-    <p>Bahagian tiang C1 dari asas ke aras lantai: 225 × 225, tetulang utama 8Y12, ikatan R10-125.</p>
-    <p>Penutup konkrit 40 mm (tiang bawah tanah).</p>` },
-  groundbeam: { t: "3 · Rasuk tanah (ground beam)", b: `
-    <p>Menyokong lantai dan dinding, serta mengikat kepala stump.</p>
-    <ul><li>Umum: 150 × 600 (nota pelan lantai bawah)</li><li>Rasuk tepi GB1, GB4, GB5, GB6, GB12: 150 × 700</li></ul>
-    <p>Label ini: GB1 di garisan A, grid 1–2. Penutup 40 mm.</p>` },
-  gfslab: { t: "4 · Papak lantai bawah", b: `
-    <p>Tebal 150 mm (nota pelan lantai bawah), atas hardcore dan lean concrete (Typical Non-Suspended Slab).</p>
-    <p>Aras lantai siap (Level 1) ialah 0; aras tanah luar −450 (pelan arkitek).</p>` },
-  column: { t: "5 · Tiang C1", b: `
-    <p>225 × 225, tetulang utama 8Y12, ikatan R10-125 (jadual tiang).</p>
-    <p>Dari aras lantai 0 ke aras bumbung +4500. Grid 5 m × 5 m. Penutup 25 mm.</p>` },
-  roofbeam: { t: "6 · Rasuk bumbung", b: `
-    <p>150 × 600 (RB1–RB11), nota Roof Layout Plan.</p>
-    <p>Bawah rasuk pada +3900, sama dengan ketinggian bukaan pintu 3900 mm dalam elevasi hadapan arkitek. Penutup 25 mm.</p>` },
-  roofslab: { t: "7 · Papak bumbung", b: `
-    <p>Papak konkrit bertetulang dua hala (garisan silang pada setiap petak dalam Roof Layout Plan).</p>
-    <p>Tebal 150 mm ialah <b>andaian prototaip</b>; sahkan dengan jurutera struktur. Penutup 20 mm.</p>` },
-  parapet: { t: "8 · Parapet / dinding fascia", b: `
-    <p>Setinggi 900 mm, dari +4500 ke +5400 (Level 3 dalam keratan arkitek).</p>
-    <p>Elemen arkitek, ditunjukkan untuk melengkapkan bentuk bangunan.</p>` },
+    <p>This label is at B7: type F5 (load 158 kN). Concrete cover 50 mm.</p>` },
+  stump: { t: "2 · Stump (column below ground)", b: `
+    <p>The part of column C1 from the footing to floor level: 225 × 225, main bars 8Y12, links R10-125.</p>
+    <p>Concrete cover 40 mm (column below ground).</p>` },
+  groundbeam: { t: "3 · Ground beam", b: `
+    <p>Supports the floor and walls, and ties the stump heads together.</p>
+    <ul><li>Generally: 150 × 600 (ground floor plan note)</li><li>Edge beams GB1, GB4, GB5, GB6, GB12: 150 × 700</li></ul>
+    <p>This label: GB1 on grid line A, grids 1–2. Concrete cover 40 mm.</p>` },
+  gfslab: { t: "4 · Ground floor slab", b: `
+    <p>150 mm thick (ground floor plan note), on hardcore and lean concrete (Typical Non-Suspended Slab).</p>
+    <p>Finished floor level (Level 1) is 0; external ground level is −450 (architectural drawings).</p>` },
+  column: { t: "5 · Column C1", b: `
+    <p>225 × 225, main bars 8Y12, links R10-125 (column schedule).</p>
+    <p>From floor level 0 to roof level +4500, on a 5 m × 5 m grid. Concrete cover 25 mm.</p>` },
+  roofbeam: { t: "6 · Roof beam", b: `
+    <p>150 × 600 (RB1–RB11), Roof Layout Plan note.</p>
+    <p>Beam soffit at +3900, the same as the 3900 mm door opening height on the architectural front elevation. Concrete cover 25 mm.</p>` },
+  roofslab: { t: "7 · Roof slab", b: `
+    <p>Two-way reinforced concrete slab (cross lines in each panel on the Roof Layout Plan).</p>
+    <p>The 150 mm thickness is a <b>prototype assumption</b>; confirm with the structural engineer. Concrete cover 20 mm.</p>` },
+  parapet: { t: "8 · Parapet / fascia wall", b: `
+    <p>900 mm high, from +4500 to +5400 (Level 3 on the architectural sections).</p>
+    <p>An architectural element, shown to complete the building form.</p>` },
+  wall: { t: "9 · Brick wall", b: `
+    <p>Brick walls (hatched on the floor plan) on grid 1 (A–D) and grid 7 (A–C), from floor level 0 to the roof beam soffit at +3900.</p>
+    <p>150 mm thick in the prototype; confirm with the architectural details.</p>` },
+  glazing: { t: "10 · Glazed wall", b: `
+    <p>Glazed screens at the front (grid A), back (C 3–7 and D 1–3) and grid 3 (C–D), from 0 to +3900.</p>
+    <p>Aluminium frame: mullions every 1.25 m and a transom at +2700 (estimated from the front elevation).</p>` },
+  door: { t: "11 · Main entrance door", b: `
+    <p>Double glass door in the grid 6–7 bay at the front, in line with the entrance ramp.</p>
+    <p>The 2000 mm width and 3000 mm height are a <b>prototype assumption</b>; confirm with the door schedule.</p>` },
+  external: { t: "12 · Ramp & external steps", b: `
+    <p>Entrance ramp 3000 mm wide in front of grids 6–7 ("UP 3000" on the plan), rising 450 mm from ground level −450 to floor level 0. About 5.4 m long, a 1:12 gradient.</p>
+    <p>Behind the C–D block: a platform at floor level with three 150 mm steps (estimated from the plan).</p>` },
 };
 
 const mv = document.getElementById("mv");
@@ -141,13 +170,15 @@ GROUPS.forEach(([key, label, colour]) => {
   layersEl.appendChild(chip);
 });
 
+const baseAlpha = {};
 function apply() {
   if (mv.model) {
     for (const m of mv.model.materials) {
       const key = m.name.replace(/^M_/, "");
       if (!(key in visible)) continue;
       const c = m.pbrMetallicRoughness.baseColorFactor;
-      m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], visible[key] ? 1 : 0]);
+      if (!(m.name in baseAlpha)) baseAlpha[m.name] = c[3];
+      m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], visible[key] ? baseAlpha[m.name] : 0]);
     }
   }
   document.querySelectorAll(".hs").forEach(h => h.dataset.hidden = String(!visible[h.dataset.group]));
@@ -179,13 +210,22 @@ function placeHotspots() {
     mv.updateHotspot({ name: h.slot, position: pos });
   });
 }
-mv.addEventListener("load", () => { placeHotspots(); apply(); });
+mv.addEventListener("load", () => { for (const k in baseAlpha) delete baseAlpha[k]; placeHotspots(); apply(); });
+
+const vBtns = { vAll: null, vStruct: STRUCT, vArch: ARCH };
+Object.keys(vBtns).forEach(id => document.getElementById(id).onclick = () => {
+  const only = vBtns[id];
+  GROUPS.forEach(([key]) => { visible[key] = !only || only.includes(key); });
+  Object.keys(vBtns).forEach(b => document.getElementById(b).classList.toggle("on", b === id));
+  seq.value = 13; stageName.textContent = id === "vAll" ? "13. Complete" : "—";
+  apply();
+});
 
 const s150 = document.getElementById("s150"), s11 = document.getElementById("s11");
 s150.onclick = () => { mv.src = "galeri-puo-1-50.glb"; s150.classList.add("on"); s11.classList.remove("on"); };
 s11.onclick  = () => { mv.src = "galeri-puo.glb";      s11.classList.add("on"); s150.classList.remove("on"); };
 
-setStage(8);
+setStage(13);
 </script>
 </body>
 </html>

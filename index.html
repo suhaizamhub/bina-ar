@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BINA-AR · Galeri Satu Tingkat PUO (Struktur)</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3/dist/model-viewer.min.js"></script>
+<style>
+  :root { --navy:#14213D; --orange:#F28C28; --ink:#1d2433; --muted:#4A5568; --bg:#F6F4EF; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--navy); color:#F6F4EF; padding:12px 16px; }
+  header h1 { margin:0; font-size:20px; letter-spacing:.5px; }
+  header p { margin:2px 0 0; font-size:13px; color:#C9D3E3; }
+  .wrap { display:flex; flex-direction:column; }
+  model-viewer { width:100%; height:62vh; background:linear-gradient(#e9eef5,#f6f4ef); --poster-color:transparent; }
+  .hs { background:var(--orange); color:#14213D; border:2px solid #fff; border-radius:50%; width:28px; height:28px;
+        font-weight:700; font-size:13px; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.35); padding:0; }
+  .hs[data-hidden="true"] { display:none; }
+  .ar-btn { position:absolute; bottom:14px; right:14px; background:var(--orange); color:#14213D; border:none;
+            border-radius:22px; padding:10px 16px; font-weight:700; font-size:15px; }
+  .panel { padding:12px 16px 24px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+  .chip { display:flex; align-items:center; gap:6px; background:#fff; border:1px solid #d5dbe5; border-radius:18px;
+          padding:5px 10px; font-size:14px; }
+  .sw { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  label.title { font-weight:700; font-size:14px; margin-right:6px; }
+  input[type=range] { width:100%; }
+  #stageName { font-weight:700; color:var(--navy); }
+  .card { background:#fff; border-left:5px solid var(--orange); border-radius:8px; padding:12px 14px; margin-top:10px;
+          box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .card h2 { margin:0 0 6px; font-size:17px; color:var(--navy); }
+  .card p, .card li { font-size:14px; line-height:1.5; margin:4px 0; color:var(--ink); }
+  .card ul { padding-left:18px; margin:4px 0; }
+  .note { font-size:12px; color:var(--muted); margin-top:14px; line-height:1.5; }
+  .seg button { border:1px solid var(--navy); background:#fff; color:var(--navy); padding:6px 10px; font-size:13px; }
+  .seg button.on { background:var(--navy); color:#fff; }
+  .seg button:first-child { border-radius:16px 0 0 16px; } .seg button:last-child { border-radius:0 16px 16px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BINA-AR</h1>
+  <p>Galeri Satu Tingkat, Politeknik Ungku Omar · Model struktur (BCT10363 CAD Modelling)</p>
+</header>
+<div class="wrap">
+  <model-viewer id="mv" src="galeri-puo-1-50.glb" alt="Model 3D struktur Galeri Satu Tingkat PUO"
+      camera-controls touch-action="pan-y" shadow-intensity="0.6" exposure="1.05"
+      camera-orbit="-35deg 65deg auto" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor">
+    <button class="ar-btn" slot="ar-button">Lihat dalam AR</button>
+
+    <button class="hs" slot="hotspot-footing" data-group="footing" data-info="footing" data-position="15 -1.2 2.5" data-normal="0 1 0">1</button>
+    <button class="hs" slot="hotspot-stump" data-group="stump" data-info="stump" data-position="-5 -0.9 7.62" data-normal="0 0 1">2</button>
+    <button class="hs" slot="hotspot-gb" data-group="groundbeam" data-info="groundbeam" data-position="-12.5 -0.35 7.58" data-normal="0 0 1">3</button>
+    <button class="hs" slot="hotspot-gfslab" data-group="gfslab" data-info="gfslab" data-position="5 0 0" data-normal="0 1 0">4</button>
+    <button class="hs" slot="hotspot-column" data-group="column" data-info="column" data-position="5 2.25 7.62" data-normal="0 0 1">5</button>
+    <button class="hs" slot="hotspot-rb" data-group="roofbeam" data-info="roofbeam" data-position="12.5 4.2 7.58" data-normal="0 0 1">6</button>
+    <button class="hs" slot="hotspot-roofslab" data-group="roofslab" data-info="roofslab" data-position="-5 4.5 0" data-normal="0 1 0">7</button>
+    <button class="hs" slot="hotspot-parapet" data-group="parapet" data-info="parapet" data-position="0 5 7.58" data-normal="0 0 1">8</button>
+  </model-viewer>
+
+  <div class="panel">
+    <div class="row">
+      <label class="title">Saiz AR:</label>
+      <div class="seg">
+        <button id="s150" class="on">Skala 1:50 (atas meja)</button><button id="s11">Saiz sebenar</button>
+      </div>
+    </div>
+
+    <div class="row" style="flex-direction:column; align-items:stretch;">
+      <label class="title" for="seq">Urutan pembinaan: <span id="stageName"></span></label>
+      <input id="seq" type="range" min="1" max="8" step="1" value="8">
+    </div>
+
+    <div class="row" id="layers"></div>
+
+    <div class="card" id="info">
+      <h2>Tekan label bernombor pada model</h2>
+      <p>Setiap label menerangkan satu jenis elemen struktur, berdasarkan pelan struktur MNH/PUO/G/S/RC/18/04/01.</p>
+    </div>
+
+    <p class="note">
+      Konkrit Gred 25 (25 N/mm²) dan keluli f<sub>y</sub> 460 N/mm², ikut BS 8110 (nota pelan struktur).<br>
+      Andaian prototaip (tiada dalam lukisan): aras dasar asas −1500 mm dan tebal papak bumbung 150 mm.<br>
+      Lapisan dan urutan pembinaan berfungsi dalam paparan 3D dan mod AR WebXR; Scene Viewer dan iPhone Quick Look memaparkan model penuh.
+    </p>
+  </div>
+</div>
+
+<script>
+const GROUPS = [
+  ["footing",   "Asas pad",          "#8c6b4d"],
+  ["stump",     "Stump",             "#9e856b"],
+  ["groundbeam","Rasuk tanah",       "#d98c33"],
+  ["gfslab",    "Papak lantai",      "#b3b8bd"],
+  ["column",    "Tiang",             "#3373bf"],
+  ["roofbeam",  "Rasuk bumbung",     "#e66640"],
+  ["roofslab",  "Papak bumbung",     "#ccd1db"],
+  ["parapet",   "Parapet",           "#ede6d1"],
+];
+const INFO = {
+  footing: { t: "1 · Asas pad (pad footing)", b: `
+    <p>Memindahkan beban tiang ke tanah. Saiz ikut jadual asas:</p>
+    <ul><li>F3a: 1050 × 1050, D 225, 8 T10 b/w</li><li>F4: 1200 × 1200, D 300, 9 T12 b/w</li>
+    <li>F4a: 1350 × 1350, D 300, 10 T12 b/w</li><li>F5: 1500 × 1500, D 300, 11 T12 b/w</li></ul>
+    <p>Label ini pada B7: jenis F5 (beban 158 kN). Penutup konkrit 50 mm.</p>` },
+  stump: { t: "2 · Stump (tiang bawah tanah)", b: `
+    <p>Bahagian tiang C1 dari asas ke aras lantai: 225 × 225, tetulang utama 8Y12, ikatan R10-125.</p>
+    <p>Penutup konkrit 40 mm (tiang bawah tanah).</p>` },
+  groundbeam: { t: "3 · Rasuk tanah (ground beam)", b: `
+    <p>Menyokong lantai dan dinding, serta mengikat kepala stump.</p>
+    <ul><li>Umum: 150 × 600 (nota pelan lantai bawah)</li><li>Rasuk tepi GB1, GB4, GB5, GB6, GB12: 150 × 700</li></ul>
+    <p>Label ini: GB1 di garisan A, grid 1–2. Penutup 40 mm.</p>` },
+  gfslab: { t: "4 · Papak lantai bawah", b: `
+    <p>Tebal 150 mm (nota pelan lantai bawah), atas hardcore dan lean concrete (Typical Non-Suspended Slab).</p>
+    <p>Aras lantai siap (Level 1) ialah 0; aras tanah luar −450 (pelan arkitek).</p>` },
+  column: { t: "5 · Tiang C1", b: `
+    <p>225 × 225, tetulang utama 8Y12, ikatan R10-125 (jadual tiang).</p>
+    <p>Dari aras lantai 0 ke aras bumbung +4500. Grid 5 m × 5 m. Penutup 25 mm.</p>` },
+  roofbeam: { t: "6 · Rasuk bumbung", b: `
+    <p>150 × 600 (RB1–RB11), nota Roof Layout Plan.</p>
+    <p>Bawah rasuk pada +3900, sama dengan ketinggian bukaan pintu 3900 mm dalam elevasi hadapan arkitek. Penutup 25 mm.</p>` },
+  roofslab: { t: "7 · Papak bumbung", b: `
+    <p>Papak konkrit bertetulang dua hala (garisan silang pada setiap petak dalam Roof Layout Plan).</p>
+    <p>Tebal 150 mm ialah <b>andaian prototaip</b>; sahkan dengan jurutera struktur. Penutup 20 mm.</p>` },
+  parapet: { t: "8 · Parapet / dinding fascia", b: `
+    <p>Setinggi 900 mm, dari +4500 ke +5400 (Level 3 dalam keratan arkitek).</p>
+    <p>Elemen arkitek, ditunjukkan untuk melengkapkan bentuk bangunan.</p>` },
+};
+
+const mv = document.getElementById("mv");
+const seq = document.getElementById("seq");
+const stageName = document.getElementById("stageName");
+const layersEl = document.getElementById("layers");
+const visible = Object.fromEntries(GROUPS.map(g => [g[0], true]));
+
+GROUPS.forEach(([key, label, colour]) => {
+  const chip = document.createElement("label");
+  chip.className = "chip";
+  chip.innerHTML = `<input type="checkbox" checked data-key="${key}"><span class="sw" style="background:${colour}"></span>${label}`;
+  layersEl.appendChild(chip);
+});
+
+function apply() {
+  if (mv.model) {
+    for (const m of mv.model.materials) {
+      const key = m.name.replace(/^M_/, "");
+      if (!(key in visible)) continue;
+      const c = m.pbrMetallicRoughness.baseColorFactor;
+      m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], visible[key] ? 1 : 0]);
+    }
+  }
+  document.querySelectorAll(".hs").forEach(h => h.dataset.hidden = String(!visible[h.dataset.group]));
+  layersEl.querySelectorAll("input").forEach(i => { i.checked = visible[i.dataset.key]; });
+}
+
+layersEl.addEventListener("change", e => {
+  if (e.target.dataset.key) { visible[e.target.dataset.key] = e.target.checked; apply(); }
+});
+
+function setStage(n) {
+  GROUPS.forEach(([key], i) => { visible[key] = i < n; });
+  stageName.textContent = `${n}. ${GROUPS[n - 1][1]}`;
+  apply();
+}
+seq.addEventListener("input", () => setStage(Number(seq.value)));
+
+document.querySelectorAll(".hs").forEach(h => h.addEventListener("click", () => {
+  const i = INFO[h.dataset.info];
+  document.getElementById("info").innerHTML = `<h2>${i.t}</h2>${i.b}`;
+}));
+
+function placeHotspots() {
+  const k = mv.src.includes("1-50") ? 0.02 : 1;
+  document.querySelectorAll(".hs").forEach(h => {
+    const base = h.dataset.base || h.dataset.position;
+    h.dataset.base = base;
+    const pos = base.split(" ").map(v => (Number(v) * k).toFixed(4) + "m").join(" ");
+    mv.updateHotspot({ name: h.slot, position: pos });
+  });
+}
+mv.addEventListener("load", () => { placeHotspots(); apply(); });
+
+const s150 = document.getElementById("s150"), s11 = document.getElementById("s11");
+s150.onclick = () => { mv.src = "galeri-puo-1-50.glb"; s150.classList.add("on"); s11.classList.remove("on"); };
+s11.onclick  = () => { mv.src = "galeri-puo.glb";      s11.classList.add("on"); s150.classList.remove("on"); };
+
+setStage(8);
+</script>
+</body>
+</html>
